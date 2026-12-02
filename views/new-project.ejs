@@ -1,0 +1,77 @@
+
+<%- include("partials/header", { title: title }) %>
+
+<section class="page-heading">
+    <p class="eyebrow">PROJECT MANAGEMENT</p>
+    <h1>Create New Project</h1>
+    <p>Add a new service project to the directory.</p>
+</section>
+
+<section class="content-section">
+    <div class="info-card">
+        <% if (errors && errors.length > 0) { %>
+            <div class="error-message" role="alert">
+                <% errors.forEach(error => { %>
+                    <p><%= error.msg %></p>
+                <% }) %>
+            </div>
+        <% } %>
+
+        <form action="/projects/new-project" method="POST">
+            <div class="form-group">
+                <label for="project_title">Project Title</label>
+                <input
+                    type="text"
+                    id="project_title"
+                    name="project_title"
+                    value="<%= project.project_title || '' %>"
+                    required
+                    minlength="3"
+                    maxlength="150"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="location">Location</label>
+                <input
+                    type="text"
+                    id="location"
+                    name="location"
+                    value="<%= project.location || '' %>"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="date">Project Date</label>
+                <input
+                    type="date"
+                    id="date"
+                    name="date"
+                    value="<%= project.date || '' %>"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="organization_id">Organization</label>
+                <select id="organization_id" name="organization_id" required>
+                    <option value="">Select an organization</option>
+                    <% organizations.forEach(organization => { %>
+                        <option
+                            value="<%= organization.organization_id %>"
+                            <%= String(project.organization_id || '') === String(organization.organization_id) ? 'selected' : '' %>
+                        >
+                            <%= organization.organization_name %>
+                        </option>
+                    <% }) %>
+                </select>
+            </div>
+
+            <button type="submit">Create Project</button>
+            <a href="/projects">Cancel</a>
+        </form>
+    </div>
+</section>
+
+<%- include("partials/footer") %>

@@ -1,4 +1,6 @@
+
 const db = require("../models");
+const { validationResult } = require("express-validator");
 
 // Display all projects
 async function buildProjects(req, res, next) {
@@ -8,6 +10,7 @@ async function buildProjects(req, res, next) {
     res.render("projects", {
       title: "Projects",
       projects,
+      messages: req.flash(),
     });
   } catch (error) {
     next(error);
@@ -18,7 +21,6 @@ async function buildProjects(req, res, next) {
 async function buildProjectById(req, res, next) {
   try {
     const projectId = Number(req.params.id);
-
     const project = await db.projects.getProjectById(projectId);
 
     if (!project) {
@@ -40,7 +42,202 @@ async function buildProjectById(req, res, next) {
   }
 }
 
+// Display new project form
+async function buildNewProject(req, res, next) {
+  try {
+    const organizations = await db.organizations.getAllOrganizations();
+
+    res.render("new-project", {
+      title: "Create Project",
+      organizations,
+      project: {},
+      errors: [],
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+// Create project
+async function createProject(req, res, next) {
+  const errors = validationResult(req);
+
+  try {
+    const organizations = await db.organizations.getAllOrganizations();
+
+    if (!errors.isEmpty()) {
+      return res.status(400).render("new-project", {
+        title: "Create Project",
+        organizations,
+        project: req.body,
+        errors: errors.array(),
+      });
+    }
+
+    await db.projects.addProject({
+      project_title: req.body.project_title.trim(),
+      location: req.body.location.trim(),
+      date: req.body.date,
+      organization_id: Number(req.body.organization_id),
+    });
+
+    req.flash("notice", "Project created successfully.");
+    res.redirect("/projects");
+  } catch (error) {
+    next(error);
+  }
+}
+
+// Display edit project form
+async function buildEditProject(req, res, next) {
+  try {
+    const projectId = Number(req.params.id);
+    const project = await db.projects.getProjectById(projectId);
+
+    if (!project) {
+      return res.status(404).render("404", {
+        title: "Page Not Found",
+      });
+    }
+
+    const organizations = await db.organizations.getAllOrganizations();
+
+    project.date = String(project.date).substring(0, 10);
+
+    res.render("edit-project", {
+      title: "Edit Project",
+      project,
+      organizations,
+      errors: [],
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+// Update project
+async function updateProject(req, res, next) {
+  const errors = validationResult(req);
+  const projectId = Number(req.params.id);
+
+  try {
+    const organizations = await db.organizations.getAllOrganizations();
+
+    if (!errors.isEmpty()) {
+      const project = await db.projects.getProjectById(projectId);
+
+      if (!project) {
+        return res.status(404).render("404", {
+          title: "Page Not Found",
+        });
+      }
+
+      Object.assign(project, req.body);
+
+      return res.status(400).render("edit-project", {
+        title: "Edit Project",
+        project,
+        organizations,
+        errors: errors.array(),
+      });
+    }
+
+    await db.projects.updateProject({
+      project_id: projectId,
+      project_title: req.body.project_title.trim(),
+      location: req.body.location.trim(),
+      date: req.body.date,
+      organization_id: Number(req.body.organization_id),
+    });
+
+    req.flash("notice", "Project updated successfully.");
+    res.redirect("/projects");
+  } catch (error) {
+    next(error);
+  }
+}
+
+// Display category assignment page
+async function buildAssignCategories(req, res, next) {
+  try {
+    const projectId = Number(req.params.id);
+
+    const project = await db.projects.getProjectById(projectId);
+
+    if (!project) {
+      return res.status(404).render("404", {
+        title: "Page Not Found",
+      });
+    }
+
+    const categories = await db.categories.getAllCategories();
+
+    const assignedCategories =
+      await db.categories.getCategoriesByProjectId(projectId);
+
+    const assignedIds = assignedCategories.map(
+      category => Number(category.category_id)
+    );
+
+    res.render("assign-categories", {
+      title: "Assign Categories",
+      project,
+      categories,
+      assignedIds,
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+// Save category assignments
+async function updateProjectCategories(req, res, next) {
+  try {
+    const projectId = Number(req.params.id);
+
+    const project = await db.projects.getProjectById(projectId);
+
+    if (!project) {
+      return res.status(404).render("404", {
+        title: "Page Not Found",
+      });
+    }
+
+    let categoryIds = req.body.categories || [];
+
+    if (!Array.isArray(categoryIds)) {
+      categoryIds = [categoryIds];
+    }
+
+    categoryIds = categoryIds.map(Number);
+
+    if (
+      categoryIds.some(
+        id => !Number.isInteger(id) || id < 1
+      )
+    ) {
+      return res.status(400).send("Invalid category selection.");
+    }
+
+    await db.categories.assignCategoriesToProject(
+      projectId,
+      categoryIds
+    );
+
+    req.flash("notice", "Project categories updated successfully.");
+    res.redirect(`/projects/${projectId}`);
+  } catch (error) {
+    next(error);
+  }
+}
+
 module.exports = {
   buildProjects,
   buildProjectById,
+  buildNewProject,
+  createProject,
+  buildEditProject,
+  updateProject,
+  buildAssignCategories,
+  updateProjectCategories,
 };

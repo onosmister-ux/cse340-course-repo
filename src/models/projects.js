@@ -52,7 +52,64 @@ async function getProjectById(projectId) {
   }
 }
 
+// Create a project
+async function addProject(project) {
+  try {
+    const sql = `
+      INSERT INTO projects
+        (project_title, location, date, organization_id)
+      VALUES ($1, $2, $3, $4)
+      RETURNING *;
+    `;
+
+    const values = [
+      project.project_title,
+      project.location,
+      project.date,
+      project.organization_id,
+    ];
+
+    const result = await pool.query(sql, values);
+    return result.rows[0];
+  } catch (error) {
+    console.error("Error adding project:", error);
+    throw error;
+  }
+}
+
+// Update a project
+async function updateProject(project) {
+  try {
+    const sql = `
+      UPDATE projects
+      SET
+        project_title = $1,
+        location = $2,
+        date = $3,
+        organization_id = $4
+      WHERE project_id = $5
+      RETURNING *;
+    `;
+
+    const values = [
+      project.project_title,
+      project.location,
+      project.date,
+      project.organization_id,
+      project.project_id,
+    ];
+
+    const result = await pool.query(sql, values);
+    return result.rows[0];
+  } catch (error) {
+    console.error("Error updating project:", error);
+    throw error;
+  }
+}
+
 module.exports = {
   getAllProjects,
   getProjectById,
+  addProject,
+  updateProject,
 };

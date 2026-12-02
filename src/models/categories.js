@@ -35,6 +35,41 @@ async function getCategoryById(categoryId) {
   }
 }
 
+// Add a new category
+async function addCategory(categoryName) {
+  try {
+    const sql = `
+      INSERT INTO categories (category_name)
+      VALUES ($1)
+      RETURNING *;
+    `;
+
+    const result = await pool.query(sql, [categoryName]);
+    return result.rows[0];
+  } catch (error) {
+    console.error("Error adding category:", error);
+    throw error;
+  }
+}
+
+// Update an existing category
+async function updateCategory(categoryId, categoryName) {
+  try {
+    const sql = `
+      UPDATE categories
+      SET category_name = $1
+      WHERE category_id = $2
+      RETURNING *;
+    `;
+
+    const result = await pool.query(sql, [categoryName, categoryId]);
+    return result.rows[0];
+  } catch (error) {
+    console.error("Error updating category:", error);
+    throw error;
+  }
+}
+
 // Get all projects belonging to a category
 async function getProjectsByCategoryId(categoryId) {
   try {
@@ -81,9 +116,48 @@ async function getCategoriesByProjectId(projectId) {
   }
 }
 
+// Assign categories to a project
+async function assignCategoriesToProject(projectId, categoryIds) {
+  const client = await pool.connect();
+
+  try {
+    await client.query("BEGIN");
+
+    // Remove existing category assignments
+    await client.query(
+      `DELETE FROM project_categories
+       WHERE project_id = $1;`,
+      [projectId]
+    );
+
+    // Insert selected categories
+    for (const categoryId of categoryIds) {
+      await client.query(
+        `INSERT INTO project_categories
+         (project_id, category_id)
+         VALUES ($1, $2);`,
+        [projectId, categoryId]
+      );
+    }
+
+    await client.query("COMMIT");
+
+    return true;
+  } catch (error) {
+    await client.query("ROLLBACK");
+    console.error("Error assigning categories:", error);
+    throw error;
+  } finally {
+    client.release();
+  }
+}
+
 module.exports = {
   getAllCategories,
   getCategoryById,
+  addCategory,
+  updateCategory,
   getProjectsByCategoryId,
   getCategoriesByProjectId,
+  assignCategoriesToProject,
 };

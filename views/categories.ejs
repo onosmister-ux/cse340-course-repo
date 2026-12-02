@@ -4,10 +4,16 @@
     <p class="eyebrow">EXPLORE</p>
     <h1>Categories</h1>
     <p>Explore our service project categories.</p>
+
+    <a href="/new-category" class="btn">Create New Category</a>
 </section>
 
 <section class="content-section">
     <div class="info-card">
+        <% if (messages && messages.notice) { %>
+            <p class="success-message"><%= messages.notice %></p>
+        <% } %>
+
         <% if (categories.length > 0) { %>
             <% categories.forEach(category => { %>
                 <article class="category-card">
@@ -16,6 +22,10 @@
                             <%= category.category_name %>
                         </a>
                     </h3>
+
+                    <a href="/edit-category/<%= category.category_id %>">
+                        Edit Category
+                    </a>
                 </article>
             <% }) %>
         <% } else { %>

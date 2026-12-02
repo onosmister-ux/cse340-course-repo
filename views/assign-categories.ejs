@@ -1,0 +1,56 @@
+﻿<%- include("partials/header", { title: title }) %>
+
+<section class="page-heading">
+    <p class="eyebrow">PROJECT MANAGEMENT</p>
+    <h1>Assign Categories</h1>
+    <p>Select the categories that apply to this project.</p>
+</section>
+
+<section class="content-section">
+    <div class="info-card">
+
+        <h2><%= project.project_title %></h2>
+
+        <form
+            action="/projects/<%= project.project_id %>/assign-categories"
+            method="POST"
+        >
+
+            <% if (categories.length > 0) { %>
+
+                <div class="form-group">
+                    <% categories.forEach(category => { %>
+
+                        <div class="checkbox-group">
+                            <label>
+                                <input
+                                    type="checkbox"
+                                    name="categories"
+                                    value="<%= category.category_id %>"
+                                    <%= assignedIds.includes(Number(category.category_id)) ? "checked" : "" %>
+                                >
+                                <%= category.category_name %>
+                            </label>
+                        </div>
+
+                    <% }) %>
+                </div>
+
+            <% } else { %>
+
+                <p>No categories available. Create a category first.</p>
+
+            <% } %>
+
+            <button type="submit">Save Categories</button>
+
+            <a href="/projects/<%= project.project_id %>">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+</section>
+
+<%- include("partials/footer") %>

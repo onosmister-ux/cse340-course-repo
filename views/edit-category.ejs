@@ -1,0 +1,38 @@
+<%- include("partials/header", { title: title }) %>
+
+<section class="page-heading">
+    <p class="eyebrow">CATEGORY MANAGEMENT</p>
+    <h1>Edit Category</h1>
+    <p>Update the category name below.</p>
+</section>
+
+<section class="content-section">
+    <div class="info-card">
+        <% if (errors && errors.length > 0) { %>
+            <div class="error-message" role="alert">
+                <% errors.forEach(error => { %>
+                    <p><%= error.msg %></p>
+                <% }) %>
+            </div>
+        <% } %>
+
+        <form action="/edit-category/<%= category.category_id %>" method="POST">
+            <div class="form-group">
+                <label for="category_name">Category Name</label>
+                <input
+                    type="text"
+                    id="category_name"
+                    name="category_name"
+                    value="<%= category.category_name %>"
+                    required
+                    maxlength="100"
+                >
+            </div>
+
+            <button type="submit">Update Category</button>
+            <a href="/categories">Cancel</a>
+        </form>
+    </div>
+</section>
+
+<%- include("partials/footer") %>

@@ -1,14 +1,19 @@
-﻿<%- include("partials/header", { title: title }) %>
+<%- include("partials/header", { title: title }) %>
 
 <section class="page-heading">
     <p class="eyebrow">DISCOVER</p>
     <h1>Organizations</h1>
     <p>Explore organizations and learn about their activities and goals.</p>
+    <a href="/organizations/new-organization" class="btn">Create New Organization</a>
 </section>
 
 <section class="content-section">
     <div class="info-card">
         <h2>Explore Organizations</h2>
+
+        <% if (messages && messages.notice) { %>
+            <p class="success-message" role="status"><%= messages.notice %></p>
+        <% } %>
 
         <% if (organizations && organizations.length > 0) { %>
             <div class="organizations-list">
@@ -41,6 +46,10 @@
                                 </a>
                             </p>
                         <% } %>
+
+                        <a href="/organizations/edit-organization/<%= organization.organization_id %>">
+                            Edit Organization
+                        </a>
 
                     </article>
                 <% }) %>

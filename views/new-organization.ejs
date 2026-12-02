@@ -1,0 +1,71 @@
+
+<%- include("partials/header", { title: title }) %>
+
+<section class="page-heading">
+    <p class="eyebrow">ORGANIZATION MANAGEMENT</p>
+    <h1>Create New Organization</h1>
+    <p>Add a new organization to the directory.</p>
+</section>
+
+<section class="content-section">
+    <div class="info-card">
+        <% if (errors && errors.length > 0) { %>
+            <div class="error-message" role="alert">
+                <% errors.forEach(error => { %>
+                    <p><%= error.msg %></p>
+                <% }) %>
+            </div>
+        <% } %>
+
+        <form action="/organizations/new-organization" method="POST">
+            <div class="form-group">
+                <label for="organization_name">Organization Name</label>
+                <input
+                    type="text"
+                    id="organization_name"
+                    name="organization_name"
+                    value="<%= organization.organization_name || '' %>"
+                    required
+                    minlength="3"
+                    maxlength="100"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea
+                    id="description"
+                    name="description"
+                    required
+                ><%= organization.description || '' %></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="contact_email">Contact Email</label>
+                <input
+                    type="email"
+                    id="contact_email"
+                    name="contact_email"
+                    value="<%= organization.contact_email || '' %>"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="logo">Logo URL</label>
+                <input
+                    type="url"
+                    id="logo"
+                    name="logo"
+                    value="<%= organization.logo || '' %>"
+                    required
+                >
+            </div>
+
+            <button type="submit">Create Organization</button>
+            <a href="/organizations">Cancel</a>
+        </form>
+    </div>
+</section>
+
+<%- include("partials/footer") %>
