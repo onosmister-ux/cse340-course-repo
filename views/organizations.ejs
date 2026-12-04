@@ -1,10 +1,13 @@
-<%- include("partials/header", { title: title }) %>
+﻿<%- include("partials/header", { title: title }) %>
 
 <section class="page-heading">
     <p class="eyebrow">DISCOVER</p>
     <h1>Organizations</h1>
     <p>Explore organizations and learn about their activities and goals.</p>
-    <a href="/organizations/new-organization" class="btn">Create New Organization</a>
+
+    <% if (currentUser && currentUser.role === "admin") { %>
+        <a href="/organizations/new-organization" class="btn">Create New Organization</a>
+    <% } %>
 </section>
 
 <section class="content-section">
@@ -47,9 +50,11 @@
                             </p>
                         <% } %>
 
-                        <a href="/organizations/edit-organization/<%= organization.organization_id %>">
-                            Edit Organization
-                        </a>
+                        <% if (currentUser && currentUser.role === "admin") { %>
+                            <a href="/organizations/edit-organization/<%= organization.organization_id %>">
+                                Edit Organization
+                            </a>
+                        <% } %>
 
                     </article>
                 <% }) %>

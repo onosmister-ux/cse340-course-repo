@@ -1,6 +1,7 @@
-const express = require("express");
+﻿const express = require("express");
 const router = express.Router();
 const organizationsController = require("../controllers/organizationsController");
+const { requireRole } = require("../middleware/auth");
 const { body } = require("express-validator");
 
 const organizationValidation = [
@@ -28,11 +29,11 @@ const organizationValidation = [
     .isURL().withMessage("Enter a valid logo URL."),
 ];
 
-router.get("/new-organization", organizationsController.buildNewOrganization);
-router.post("/new-organization", organizationValidation, organizationsController.createOrganization);
+router.get("/new-organization", requireRole("admin"), organizationsController.buildNewOrganization);
+router.post("/new-organization", requireRole("admin"), organizationValidation, organizationsController.createOrganization);
 
-router.get("/edit-organization/:id", organizationsController.buildEditOrganization);
-router.post("/edit-organization/:id", organizationValidation, organizationsController.updateOrganization);
+router.get("/edit-organization/:id", requireRole("admin"), organizationsController.buildEditOrganization);
+router.post("/edit-organization/:id", requireRole("admin"), organizationValidation, organizationsController.updateOrganization);
 
 router.get("/", organizationsController.buildOrganizations);
 router.get("/:id", organizationsController.buildOrganizationById);

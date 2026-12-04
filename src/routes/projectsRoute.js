@@ -1,6 +1,7 @@
 ﻿const express = require("express");
 const router = express.Router();
 const projectsController = require("../controllers/projectsController");
+const { requireRole } = require("../middleware/auth");
 const { body } = require("express-validator");
 
 const projectValidation = [
@@ -26,19 +27,17 @@ const projectValidation = [
     .isInt({ min: 1 }).withMessage("Select a valid organization."),
 ];
 
-router.get("/new-project", projectsController.buildNewProject);
-router.post("/new-project", projectValidation, projectsController.createProject);
+router.get("/new-project", requireRole("admin"), projectsController.buildNewProject);
+router.post("/new-project", requireRole("admin"), projectValidation, projectsController.createProject);
 
-router.get("/edit-project/:id", projectsController.buildEditProject);
-router.post("/edit-project/:id", projectValidation, projectsController.updateProject);
-
+router.get("/edit-project/:id", requireRole("admin"), projectsController.buildEditProject);
+router.post("/edit-project/:id", requireRole("admin"), projectValidation, projectsController.updateProject);
 
 router.get("/", projectsController.buildProjects);
 
-router.get("/:id/assign-categories", projectsController.buildAssignCategories);
-router.post("/:id/assign-categories", projectsController.updateProjectCategories);
+router.get("/:id/assign-categories", requireRole("admin"), projectsController.buildAssignCategories);
+router.post("/:id/assign-categories", requireRole("admin"), projectsController.updateProjectCategories);
 
 router.get("/:id", projectsController.buildProjectById);
 
 module.exports = router;
-

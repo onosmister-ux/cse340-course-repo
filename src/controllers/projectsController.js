@@ -21,6 +21,13 @@ async function buildProjects(req, res, next) {
 async function buildProjectById(req, res, next) {
   try {
     const projectId = Number(req.params.id);
+
+    if (!Number.isInteger(projectId) || projectId < 1) {
+      return res.status(404).render("404", {
+        title: "Page Not Found",
+      });
+    }
+
     const project = await db.projects.getProjectById(projectId);
 
     if (!project) {
@@ -241,3 +248,4 @@ module.exports = {
   buildAssignCategories,
   updateProjectCategories,
 };
+

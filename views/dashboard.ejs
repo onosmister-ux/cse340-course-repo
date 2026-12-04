@@ -1,0 +1,24 @@
+﻿<%- include("partials/header", { title: title }) %>
+
+<section class="dashboard-section">
+    <h1>Welcome, <%= currentUser.first_name %>!</h1>
+
+    <p>You are successfully logged in.</p>
+
+    <div class="dashboard-card">
+        <h2>Account Information</h2>
+        <p><strong>Name:</strong> <%= currentUser.first_name %> <%= currentUser.last_name %></p>
+        <p><strong>Email:</strong> <%= currentUser.email %></p>
+        <p><strong>Role:</strong> <%= currentUser.role %></p>
+    </div>
+
+    <% if (currentUser.role === "admin") { %>
+        <p><a href="/users" class="btn">View Registered Users</a></p>
+    <% } %>
+
+    <form action="/account/logout" method="POST">
+        <button type="submit" class="btn">Log Out</button>
+    </form>
+</section>
+
+<%- include("partials/footer") %>

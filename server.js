@@ -1,4 +1,3 @@
-
 const express = require("express");
 const path = require("path");
 const session = require("express-session");
@@ -39,17 +38,39 @@ app.use(
 // Flash messages
 app.use(flash());
 
+// Make logged-in user available to all EJS views
+app.use((req, res, next) => {
+  res.locals.currentUser = req.session.user || null;
+  res.locals.messages = {
+    notice: req.flash("notice")
+  };
+  next();
+});
+
+// Import routes and controllers
+const organizationsRoute = require("./src/routes/organizationsRoute");
+const projectsRoute = require("./src/routes/projectsRoute");
+const categoriesRoute = require("./src/routes/categoriesRoute");
+const accountRoute = require("./src/routes/accountRoute");
+const usersRoute = require("./src/routes/usersRoute");
+const authController = require("./src/controllers/authController");
+const { requireLogin } = require("./src/middleware/auth");
+
 // Home page
 app.get("/", (req, res) => {
   res.render("home", { title: "Home" });
 });
 
-// Import routes
-const organizationsRoute = require("./src/routes/organizationsRoute");
-const projectsRoute = require("./src/routes/projectsRoute");
-const categoriesRoute = require("./src/routes/categoriesRoute");
+// Authentication routes
+app.use("/account", accountRoute);
 
-// Existing routes
+// Protected dashboard
+app.get("/dashboard", requireLogin, authController.buildDashboard);
+
+// Admin users page
+app.use("/users", usersRoute);
+
+// Existing Week 4 routes
 app.use("/organizations", organizationsRoute);
 app.use("/projects", projectsRoute);
 app.use("/categories", categoriesRoute);
@@ -77,3 +98,4 @@ app.use((err, req, res, next) => {
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
+
