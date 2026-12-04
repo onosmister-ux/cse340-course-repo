@@ -2,7 +2,7 @@
 const pool = require("../database");
 
 // Get all categories
-async function getAllCategories() {
+const getAllCategories = async () => {
   try {
     const sql = `
       SELECT category_id, category_name
@@ -19,7 +19,7 @@ async function getAllCategories() {
 }
 
 // Get one category by ID
-async function getCategoryById(categoryId) {
+const getCategoryById = async (categoryId) => {
   try {
     const sql = `
       SELECT category_id, category_name
@@ -36,7 +36,7 @@ async function getCategoryById(categoryId) {
 }
 
 // Add a new category
-async function addCategory(categoryName) {
+const addCategory = async (categoryName) => {
   try {
     const sql = `
       INSERT INTO categories (category_name)
@@ -53,7 +53,7 @@ async function addCategory(categoryName) {
 }
 
 // Update an existing category
-async function updateCategory(categoryId, categoryName) {
+const updateCategory = async (categoryId, categoryName) => {
   try {
     const sql = `
       UPDATE categories
@@ -71,7 +71,7 @@ async function updateCategory(categoryId, categoryName) {
 }
 
 // Get all projects belonging to a category
-async function getProjectsByCategoryId(categoryId) {
+const getProjectsByCategoryId = async (categoryId) => {
   try {
     const sql = `
       SELECT
@@ -95,7 +95,7 @@ async function getProjectsByCategoryId(categoryId) {
 }
 
 // Get all categories belonging to a project
-async function getCategoriesByProjectId(projectId) {
+const getCategoriesByProjectId = async (projectId) => {
   try {
     const sql = `
       SELECT
@@ -117,7 +117,7 @@ async function getCategoriesByProjectId(projectId) {
 }
 
 // Assign categories to a project
-async function assignCategoriesToProject(projectId, categoryIds) {
+const assignCategoriesToProject = async (projectId, categoryIds) => {
   const client = await pool.connect();
 
   try {

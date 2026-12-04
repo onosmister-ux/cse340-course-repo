@@ -3,7 +3,7 @@ const db = require("../models");
 const { validationResult } = require("express-validator");
 
 // Display all projects
-async function buildProjects(req, res, next) {
+const buildProjects = async (req, res, next) => {
   try {
     const projects = await db.projects.getAllProjects();
 
@@ -18,7 +18,7 @@ async function buildProjects(req, res, next) {
 }
 
 // Display one project and its categories
-async function buildProjectById(req, res, next) {
+const buildProjectById = async (req, res, next) => {
   try {
     const projectId = Number(req.params.id);
 
@@ -50,7 +50,7 @@ async function buildProjectById(req, res, next) {
 }
 
 // Display new project form
-async function buildNewProject(req, res, next) {
+const buildNewProject = async (req, res, next) => {
   try {
     const organizations = await db.organizations.getAllOrganizations();
 
@@ -66,7 +66,7 @@ async function buildNewProject(req, res, next) {
 }
 
 // Create project
-async function createProject(req, res, next) {
+const createProject = async (req, res, next) => {
   const errors = validationResult(req);
 
   try {
@@ -96,7 +96,7 @@ async function createProject(req, res, next) {
 }
 
 // Display edit project form
-async function buildEditProject(req, res, next) {
+const buildEditProject = async (req, res, next) => {
   try {
     const projectId = Number(req.params.id);
     const project = await db.projects.getProjectById(projectId);
@@ -123,7 +123,7 @@ async function buildEditProject(req, res, next) {
 }
 
 // Update project
-async function updateProject(req, res, next) {
+const updateProject = async (req, res, next) => {
   const errors = validationResult(req);
   const projectId = Number(req.params.id);
 
@@ -165,7 +165,7 @@ async function updateProject(req, res, next) {
 }
 
 // Display category assignment page
-async function buildAssignCategories(req, res, next) {
+const buildAssignCategories = async (req, res, next) => {
   try {
     const projectId = Number(req.params.id);
 
@@ -198,7 +198,7 @@ async function buildAssignCategories(req, res, next) {
 }
 
 // Save category assignments
-async function updateProjectCategories(req, res, next) {
+const updateProjectCategories = async (req, res, next) => {
   try {
     const projectId = Number(req.params.id);
 

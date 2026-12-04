@@ -1,7 +1,7 @@
 const pool = require("../database");
 
 // Get the next five upcoming projects
-async function getAllProjects() {
+const getAllProjects = async () => {
   try {
     const sql = `
       SELECT
@@ -28,7 +28,7 @@ async function getAllProjects() {
 }
 
 // Get one project by ID
-async function getProjectById(projectId) {
+const getProjectById = async (projectId) => {
   try {
     const sql = `
       SELECT
@@ -53,7 +53,7 @@ async function getProjectById(projectId) {
 }
 
 // Create a project
-async function addProject(project) {
+const addProject = async (project) => {
   try {
     const sql = `
       INSERT INTO projects
@@ -78,7 +78,7 @@ async function addProject(project) {
 }
 
 // Update a project
-async function updateProject(project) {
+const updateProject = async (project) => {
   try {
     const sql = `
       UPDATE projects

@@ -3,7 +3,7 @@ const db = require("../models");
 const { validationResult } = require("express-validator");
 
 // Display all categories
-async function buildCategories(req, res, next) {
+const buildCategories = async (req, res, next) => {
   try {
     const categories = await db.categories.getAllCategories();
 
@@ -18,7 +18,7 @@ async function buildCategories(req, res, next) {
 }
 
 // Display one category and its projects
-async function buildCategoryById(req, res, next) {
+const buildCategoryById = async (req, res, next) => {
   try {
     const categoryId = Number(req.params.id);
     const category = await db.categories.getCategoryById(categoryId);
@@ -43,7 +43,7 @@ async function buildCategoryById(req, res, next) {
 }
 
 // Display new category form
-function buildNewCategory(req, res) {
+const buildNewCategory = (req, res) => {
   res.render("new-category", {
     title: "New Category",
     errors: [],
@@ -51,7 +51,7 @@ function buildNewCategory(req, res) {
 }
 
 // Process new category form
-async function createCategory(req, res, next) {
+const createCategory = async (req, res, next) => {
   const errors = validationResult(req);
 
   if (!errors.isEmpty()) {
@@ -73,7 +73,7 @@ async function createCategory(req, res, next) {
 }
 
 // Display edit category form
-async function buildEditCategory(req, res, next) {
+const buildEditCategory = async (req, res, next) => {
   try {
     const categoryId = Number(req.params.id);
     const category = await db.categories.getCategoryById(categoryId);
@@ -95,7 +95,7 @@ async function buildEditCategory(req, res, next) {
 }
 
 // Process category update
-async function updateCategory(req, res, next) {
+const updateCategory = async (req, res, next) => {
   const errors = validationResult(req);
   const categoryId = Number(req.params.id);
 

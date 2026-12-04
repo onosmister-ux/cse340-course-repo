@@ -1,7 +1,7 @@
-﻿const pool = require("../database");
+const pool = require("../database");
 
 // Get all registered users
-async function getAllUsers() {
+const getAllUsers = async () => {
   try {
     const sql = `
       SELECT
@@ -23,7 +23,7 @@ async function getAllUsers() {
 }
 
 // Get one user by email
-async function getUserByEmail(email) {
+const getUserByEmail = async (email) => {
   try {
     const sql = `
       SELECT
@@ -46,7 +46,7 @@ async function getUserByEmail(email) {
 }
 
 // Get one user by ID
-async function getUserById(userId) {
+const getUserById = async (userId) => {
   try {
     const sql = `
       SELECT
@@ -68,7 +68,7 @@ async function getUserById(userId) {
 }
 
 // Register a new user
-async function registerUser(user) {
+const registerUser = async (user) => {
   try {
     const sql = `
       INSERT INTO users

@@ -1,7 +1,7 @@
-﻿const db = require("../models");
+const db = require("../models");
 
 // Display all registered users
-async function buildUsers(req, res, next) {
+const buildUsers = async (req, res, next) => {
   try {
     const users = await db.users.getAllUsers();
 

@@ -2,7 +2,7 @@ const db = require("../models");
 const { validationResult } = require("express-validator");
 
 // Display all organizations
-async function buildOrganizations(req, res, next) {
+const buildOrganizations = async (req, res, next) => {
   try {
     const organizations = await db.organizations.getAllOrganizations();
 
@@ -17,7 +17,7 @@ async function buildOrganizations(req, res, next) {
 }
 
 // Display one organization and its projects
-async function buildOrganizationById(req, res, next) {
+const buildOrganizationById = async (req, res, next) => {
   try {
     const organizationId = Number(req.params.id);
     const organization =
@@ -43,7 +43,7 @@ async function buildOrganizationById(req, res, next) {
 }
 
 // Display the new organization form
-function buildNewOrganization(req, res) {
+const buildNewOrganization = (req, res) => {
   res.render("new-organization", {
     title: "Create Organization",
     errors: [],
@@ -52,7 +52,7 @@ function buildNewOrganization(req, res) {
 }
 
 // Create an organization
-async function createOrganization(req, res, next) {
+const createOrganization = async (req, res, next) => {
   const errors = validationResult(req);
 
   if (!errors.isEmpty()) {
@@ -79,7 +79,7 @@ async function createOrganization(req, res, next) {
 }
 
 // Display the edit organization form
-async function buildEditOrganization(req, res, next) {
+const buildEditOrganization = async (req, res, next) => {
   try {
     const organizationId = Number(req.params.id);
     const organization =
@@ -102,7 +102,7 @@ async function buildEditOrganization(req, res, next) {
 }
 
 // Update an organization
-async function updateOrganization(req, res, next) {
+const updateOrganization = async (req, res, next) => {
   const errors = validationResult(req);
   const organizationId = Number(req.params.id);
 

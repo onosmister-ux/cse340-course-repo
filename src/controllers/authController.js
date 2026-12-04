@@ -1,9 +1,9 @@
-﻿const db = require("../models");
+const db = require("../models");
 const bcrypt = require("bcryptjs");
 const { validationResult } = require("express-validator");
 
 // Display registration form
-function buildRegister(req, res) {
+const buildRegister = (req, res) => {
   res.render("register", {
     title: "Create Account",
     errors: [],
@@ -11,7 +11,7 @@ function buildRegister(req, res) {
 }
 
 // Register a new user
-async function register(req, res, next) {
+const register = async (req, res, next) => {
   const errors = validationResult(req);
 
   if (!errors.isEmpty()) {
@@ -47,7 +47,7 @@ async function register(req, res, next) {
 }
 
 // Display login form
-function buildLogin(req, res) {
+const buildLogin = (req, res) => {
   res.render("login", {
     title: "Login",
     errors: [],
@@ -55,7 +55,7 @@ function buildLogin(req, res) {
 }
 
 // Authenticate user
-async function login(req, res, next) {
+const login = async (req, res, next) => {
   const errors = validationResult(req);
 
   if (!errors.isEmpty()) {
@@ -98,7 +98,7 @@ async function login(req, res, next) {
 }
 
 // Log out user
-function logout(req, res, next) {
+const logout = (req, res, next) => {
   req.session.destroy((error) => {
     if (error) return next(error);
 
@@ -108,7 +108,7 @@ function logout(req, res, next) {
 }
 
 // Display protected dashboard
-function buildDashboard(req, res) {
+const buildDashboard = (req, res) => {
   res.render("dashboard", {
     title: "Dashboard",
   });

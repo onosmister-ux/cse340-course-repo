@@ -1,7 +1,7 @@
 const pool = require("../database");
 
 // Get all organizations
-async function getAllOrganizations() {
+const getAllOrganizations = async () => {
   try {
     const sql = `
       SELECT
@@ -22,7 +22,7 @@ async function getAllOrganizations() {
 }
 
 // Get one organization by ID
-async function getOrganizationById(organizationId) {
+const getOrganizationById = async (organizationId) => {
   try {
     const sql = `
       SELECT
@@ -43,7 +43,7 @@ async function getOrganizationById(organizationId) {
 }
 
 // Add a new organization
-async function addOrganization(organization) {
+const addOrganization = async (organization) => {
   try {
     const sql = `
       INSERT INTO organizations
@@ -68,7 +68,7 @@ async function addOrganization(organization) {
 }
 
 // Update an existing organization
-async function updateOrganization(organization) {
+const updateOrganization = async (organization) => {
   try {
     const sql = `
       UPDATE organizations
@@ -98,7 +98,7 @@ async function updateOrganization(organization) {
 }
 
 // Get all projects belonging to an organization
-async function getProjectsByOrganizationId(organizationId) {
+const getProjectsByOrganizationId = async (organizationId) => {
   try {
     const sql = `
       SELECT
