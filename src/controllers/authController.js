@@ -108,11 +108,20 @@ const logout = (req, res, next) => {
 }
 
 // Display protected dashboard
-const buildDashboard = (req, res) => {
-  res.render("dashboard", {
-    title: "Dashboard",
-  });
-}
+const buildDashboard = async (req, res, next) => {
+  try {
+    const volunteerProjects = await db.projects.getVolunteerProjects(
+      req.session.user.user_id
+    );
+
+    res.render("dashboard", {
+      title: "Dashboard",
+      volunteerProjects,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
 
 module.exports = {
   buildRegister,
@@ -122,3 +131,4 @@ module.exports = {
   logout,
   buildDashboard,
 };
+

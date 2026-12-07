@@ -1,5 +1,6 @@
 
 -- Drop existing tables in the correct order
+DROP TABLE IF EXISTS project_volunteers CASCADE;
 DROP TABLE IF EXISTS project_categories CASCADE;
 DROP TABLE IF EXISTS projects CASCADE;
 DROP TABLE IF EXISTS categories CASCADE;
@@ -131,3 +132,14 @@ CREATE TABLE users (
     role VARCHAR(20) NOT NULL DEFAULT 'user'
         CHECK (role IN ('user', 'admin'))
 );
+
+-- 6. Junction table for project volunteers
+CREATE TABLE project_volunteers (
+    project_id INTEGER NOT NULL,
+    user_id INTEGER NOT NULL,
+    PRIMARY KEY (project_id, user_id),
+    FOREIGN KEY (project_id) REFERENCES projects(project_id) ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+);
+
+CREATE INDEX idx_project_volunteers_user_id ON project_volunteers(user_id);

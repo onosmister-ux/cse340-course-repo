@@ -44,6 +44,24 @@
             <p>No categories have been assigned to this project yet.</p>
         <% } %>
 
+        <hr>
+
+        <h2>Volunteer for this Project</h2>
+
+        <% if (currentUser && isVolunteer) { %>
+            <p>You are volunteering for this project.</p>
+            <form action="/projects/<%= project.project_id %>/remove-volunteer" method="POST">
+                <button type="submit">Remove My Volunteer Registration</button>
+            </form>
+        <% } else if (currentUser) { %>
+            <p>Would you like to volunteer for this project?</p>
+            <form action="/projects/<%= project.project_id %>/volunteer" method="POST">
+                <button type="submit">Volunteer for This Project</button>
+            </form>
+        <% } else { %>
+            <p>Please <a href="/account/login">log in</a> to volunteer for this project.</p>
+        <% } %>
+
         <div class="project-actions">
             <% if (currentUser && currentUser.role === "admin") { %>
                 <a href="/projects/<%= project.project_id %>/assign-categories">

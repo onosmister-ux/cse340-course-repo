@@ -1,8 +1,7 @@
-﻿<%- include("partials/header", { title: title }) %>
+<%- include("partials/header", { title: title }) %>
 
 <section class="dashboard-section">
     <h1>Welcome, <%= currentUser.first_name %>!</h1>
-
     <p>You are successfully logged in.</p>
 
     <div class="dashboard-card">
@@ -11,6 +10,27 @@
         <p><strong>Email:</strong> <%= currentUser.email %></p>
         <p><strong>Role:</strong> <%= currentUser.role %></p>
     </div>
+
+    <section class="dashboard-card">
+        <h2>Projects I Am Volunteering For</h2>
+
+        <% if (volunteerProjects && volunteerProjects.length > 0) { %>
+            <% volunteerProjects.forEach(project => { %>
+                <div class="detail-group">
+                    <h3><%= project.project_title %></h3>
+                    <p><strong>Location:</strong> <%= project.location %></p>
+                    <p><strong>Organization:</strong> <%= project.organization_name %></p>
+                    <a href="/projects/<%= project.project_id %>">View Project</a>
+                    <form action="/projects/<%= project.project_id %>/remove-volunteer" method="POST">
+                        <button type="submit">Remove My Volunteer Registration</button>
+                    </form>
+                </div>
+            <% }) %>
+        <% } else { %>
+            <p>You have not volunteered for any projects yet.</p>
+            <a href="/projects">Browse Service Projects</a>
+        <% } %>
+    </section>
 
     <% if (currentUser.role === "admin") { %>
         <p><a href="/users" class="btn">View Registered Users</a></p>
@@ -22,3 +42,5 @@
 </section>
 
 <%- include("partials/footer") %>
+
+

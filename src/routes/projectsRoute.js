@@ -1,7 +1,7 @@
-﻿const express = require("express");
+const express = require("express");
 const router = express.Router();
 const projectsController = require("../controllers/projectsController");
-const { requireRole } = require("../middleware/auth");
+const { requireRole, requireLogin } = require("../middleware/auth");
 const { body } = require("express-validator");
 
 const projectValidation = [
@@ -38,6 +38,10 @@ router.get("/", projectsController.buildProjects);
 router.get("/:id/assign-categories", requireRole("admin"), projectsController.buildAssignCategories);
 router.post("/:id/assign-categories", requireRole("admin"), projectsController.updateProjectCategories);
 
+router.post("/:id/volunteer", requireLogin, projectsController.volunteerForProject);
+router.post("/:id/remove-volunteer", requireLogin, projectsController.removeVolunteer);
+
 router.get("/:id", projectsController.buildProjectById);
 
 module.exports = router;
+

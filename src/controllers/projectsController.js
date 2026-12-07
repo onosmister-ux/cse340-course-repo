@@ -39,10 +39,23 @@ const buildProjectById = async (req, res, next) => {
     const categories =
       await db.categories.getCategoriesByProjectId(projectId);
 
+    let isVolunteer = false;
+
+    if (req.session.user) {
+      const volunteerProjects = await db.projects.getVolunteerProjects(
+        req.session.user.user_id
+      );
+
+      isVolunteer = volunteerProjects.some(
+        item => Number(item.project_id) === projectId
+      );
+    }
+
     res.render("project", {
       title: project.project_title,
       project,
       categories,
+      isVolunteer,
     });
   } catch (error) {
     next(error);
@@ -238,6 +251,43 @@ const updateProjectCategories = async (req, res, next) => {
   }
 }
 
+// Register for a project
+const volunteerForProject = async (req, res, next) => {
+  try {
+    const projectId = Number(req.params.id);
+    const userId = req.session.user.user_id;
+
+    const project = await db.projects.getProjectById(projectId);
+
+    if (!project) {
+      return res.status(404).render("404", {
+        title: "Page Not Found",
+      });
+    }
+
+    await db.projects.addVolunteer(projectId, userId);
+
+    req.flash("notice", "You have successfully volunteered for this project.");
+    res.redirect(`/projects/${projectId}`);
+  } catch (error) {
+    next(error);
+  }
+};
+
+// Remove volunteer registration
+const removeVolunteer = async (req, res, next) => {
+  try {
+    const projectId = Number(req.params.id);
+    const userId = req.session.user.user_id;
+
+    await db.projects.removeVolunteer(projectId, userId);
+
+    req.flash("notice", "You are no longer volunteering for this project.");
+    res.redirect(`/projects/${projectId}`);
+  } catch (error) {
+    next(error);
+  }
+};
 module.exports = {
   buildProjects,
   buildProjectById,
@@ -247,5 +297,7 @@ module.exports = {
   updateProject,
   buildAssignCategories,
   updateProjectCategories,
+  volunteerForProject,
+  removeVolunteer,
 };
 
